@@ -1,0 +1,740 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aura Concept</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#060816;
+  overflow-x:hidden;
+  color:white;
+}
+
+:root{
+  --purple:#7c3aed;
+  --blue:#2563eb;
+  --cyan:#06b6d4;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.1);
+}
+
+.background{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  z-index:-999;
+}
+
+.blur{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(140px);
+  animation:float 12s infinite alternate ease-in-out;
+}
+
+.blur1{
+  width:500px;
+  height:500px;
+  background:var(--purple);
+  top:-100px;
+  left:-100px;
+}
+
+.blur2{
+  width:500px;
+  height:500px;
+  background:var(--cyan);
+  right:-100px;
+  bottom:-100px;
+}
+
+.blur3{
+  width:350px;
+  height:350px;
+  background:var(--blue);
+  top:40%;
+  left:40%;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0px) translateX(0px);
+  }
+  to{
+    transform:translateY(60px) translateX(30px);
+  }
+}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:24px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+  backdrop-filter:blur(20px);
+  background:rgba(0,0,0,0.2);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+  font-size:34px;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+nav{
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  opacity:0.8;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:var(--cyan);
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:120px 20px;
+}
+
+.hero-content{
+  max-width:950px;
+}
+
+.hero h1{
+  font-size:88px;
+  line-height:1;
+  margin-bottom:30px;
+}
+
+.hero p{
+  font-size:22px;
+  line-height:1.8;
+  opacity:0.8;
+}
+
+.hero-buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:50px;
+}
+
+button{
+  padding:18px 36px;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.4s;
+}
+
+.primary-btn{
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  color:white;
+}
+
+.secondary-btn{
+  background:rgba(255,255,255,0.08);
+  color:white;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+button:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 50px rgba(6,182,212,0.3);
+}
+
+section{
+  padding:120px 80px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:60px;
+}
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+
+.about-box{
+  max-width:900px;
+  margin:auto;
+  padding:50px;
+  border-radius:30px;
+  line-height:2;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  padding:40px;
+  border-radius:30px;
+  transition:0.5s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  width:200px;
+  height:200px;
+  background:linear-gradient(90deg,var(--purple),transparent);
+  border-radius:50%;
+  top:-100px;
+  right:-100px;
+  opacity:0.3;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  border-color:var(--cyan);
+}
+
+.card h3{
+  font-size:30px;
+  margin-bottom:20px;
+}
+
+.card p{
+  opacity:0.8;
+  line-height:1.8;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:25px;
+}
+
+.gallery-item{
+  height:340px;
+  border-radius:30px;
+  overflow:hidden;
+  position:relative;
+  transition:0.5s;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+}
+
+.gallery-item::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,0.5));
+}
+
+.gallery-item:hover{
+  transform:scale(1.04);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.stat-box{
+  padding:50px;
+  border-radius:30px;
+  text-align:center;
+}
+
+.stat-box h3{
+  font-size:64px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.contact-box{
+  max-width:900px;
+  margin:auto;
+  padding:50px;
+  border-radius:30px;
+}
+
+.contact-box p{
+  margin-bottom:20px;
+  font-size:20px;
+}
+
+.admin-button{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  cursor:pointer;
+  z-index:999;
+  font-size:30px;
+}
+
+.admin-panel{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.admin-box{
+  width:95%;
+  max-width:1200px;
+  max-height:90vh;
+  overflow:auto;
+  padding:40px;
+  border-radius:30px;
+}
+
+.input,
+.textarea{
+  width:100%;
+  margin-top:15px;
+  padding:18px;
+  border-radius:18px;
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:white;
+}
+
+.textarea{
+  min-height:140px;
+  resize:none;
+}
+
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.admin-card{
+  padding:30px;
+  border-radius:24px;
+}
+
+.save-btn{
+  margin-top:20px;
+  width:100%;
+}
+
+footer{
+  padding:40px;
+  text-align:center;
+  opacity:0.6;
+}
+
+@media(max-width:768px){
+
+  header{
+    padding:20px;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero h1{
+    font-size:50px;
+  }
+
+  section{
+    padding:100px 20px;
+  }
+
+  .section-title h2{
+    font-size:42px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="background">
+  <div class="blur blur1"></div>
+  <div class="blur blur2"></div>
+  <div class="blur blur3"></div>
+</div>
+
+<header>
+  <div class="logo">Aura Concept</div>
+
+  <nav>
+    <a href="#about">Hakkımızda</a>
+    <a href="#services">Organizasyonlar</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#contact">İletişim</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+
+    <h1 id="heroTitle">
+      Özel Günlerinize Premium Dokunuş
+    </h1>
+
+    <p id="heroText">
+      Nişan, doğum günü, kına gecesi ve özel davetleriniz için modern, şık ve unutulmaz organizasyon deneyimi.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="primary-btn">Rezervasyon Yap</button>
+      <button class="secondary-btn">Galeriyi Gör</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+
+  <div class="section-title">
+    <h2>Hakkımızda</h2>
+  </div>
+
+  <div class="about-box glass" id="aboutText">
+    Aura Concept, premium organizasyon deneyimini modern mimari ve estetik tasarımla buluşturan özel bir davet evidir.
+  </div>
+
+</section>
+
+<section id="services">
+
+  <div class="section-title">
+    <h2>Organizasyonlarımız</h2>
+  </div>
+
+  <div class="cards">
+
+    <div class="card glass">
+      <h3>Nişan Organizasyonu</h3>
+      <p>Zarif ve modern nişan konseptleri.</p>
+    </div>
+
+    <div class="card glass">
+      <h3>Doğum Günü</h3>
+      <p>Premium doğum günü deneyimi.</p>
+    </div>
+
+    <div class="card glass">
+      <h3>Kına Gecesi</h3>
+      <p>Şık ve unutulmaz kına geceleri.</p>
+    </div>
+
+    <div class="card glass">
+      <h3>Baby Shower</h3>
+      <p>Modern ve estetik konsept etkinlikleri.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="gallery">
+
+  <div class="section-title">
+    <h2>Fotoğraflarımız</h2>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="stats">
+
+    <div class="stat-box glass">
+      <h3>250+</h3>
+      <p>Organizasyon</p>
+    </div>
+
+    <div class="stat-box glass">
+      <h3>1200+</h3>
+      <p>Misafir</p>
+    </div>
+
+    <div class="stat-box glass">
+      <h3>5+</h3>
+      <p>Yıllık Deneyim</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="contact">
+
+  <div class="section-title">
+    <h2>İletişim</h2>
+  </div>
+
+  <div class="contact-box glass">
+
+    <p id="phoneText">
+      <strong>Telefon:</strong> 537 688 7977
+    </p>
+
+    <p>
+      <strong>Instagram:</strong> @auraconcept
+    </p>
+
+    <p>
+      <strong>Adres:</strong> Ankara / Türkiye
+    </p>
+
+  </div>
+
+</section>
+
+<footer>
+  Aura Concept © 2026
+</footer>
+
+<div class="admin-button" onclick="openAdmin()">
+⚙
+</div>
+
+<div class="admin-panel" id="adminPanel">
+
+  <div class="admin-box glass">
+
+    <h1 style="font-size:54px;margin-bottom:20px;">
+      Aura Admin Panel
+    </h1>
+
+    <input
+      type="password"
+      id="adminPassword"
+      class="input"
+      placeholder="Admin Şifresi"
+    >
+
+    <button class="primary-btn save-btn" onclick="loginAdmin()">
+      Giriş Yap
+    </button>
+
+    <div id="adminContent" style="display:none;">
+
+      <div class="admin-grid">
+
+        <div class="admin-card glass">
+          <h2>Hero Başlığı</h2>
+
+          <textarea id="heroTitleInput" class="textarea"></textarea>
+
+          <button class="primary-btn save-btn" onclick="saveHeroTitle()">
+            Kaydet
+          </button>
+        </div>
+
+        <div class="admin-card glass">
+          <h2>Hero Açıklaması</h2>
+
+          <textarea id="heroTextInput" class="textarea"></textarea>
+
+          <button class="primary-btn save-btn" onclick="saveHeroText()">
+            Kaydet
+          </button>
+        </div>
+
+        <div class="admin-card glass">
+          <h2>Telefon</h2>
+
+          <input id="phoneInput" class="input">
+
+          <button class="primary-btn save-btn" onclick="savePhone()">
+            Kaydet
+          </button>
+        </div>
+
+        <div class="admin-card glass">
+          <h2>Galeri Fotoğrafı</h2>
+
+          <input type="file" class="input" multiple>
+
+          <button class="primary-btn save-btn">
+            Firebase Upload
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+/*
+FIREBASE AYARLARI
+*/
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'
+import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'
+import { getStorage } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js'
+
+const firebaseConfig = {
+  apiKey: 'API_KEY',
+  authDomain: 'PROJECT.firebaseapp.com',
+  projectId: 'PROJECT_ID',
+  storageBucket: 'PROJECT.appspot.com',
+  messagingSenderId: 'SENDER_ID',
+  appId: 'APP_ID'
+}
+
+const app = initializeApp(firebaseConfig)
+const db = getFirestore(app)
+const storage = getStorage(app)
+
+window.openAdmin = function(){
+  document.getElementById('adminPanel').style.display = 'flex'
+}
+
+window.loginAdmin = function(){
+
+  const password = document.getElementById('adminPassword').value
+
+  if(password === '16153015Aa.'){
+
+    document.getElementById('adminContent').style.display = 'block'
+
+    document.getElementById('heroTitleInput').value = document.getElementById('heroTitle').innerText
+
+    document.getElementById('heroTextInput').value = document.getElementById('heroText').innerText
+
+    document.getElementById('phoneInput').value = document.getElementById('phoneText').innerText
+
+  }else{
+    alert('Şifre yanlış')
+  }
+
+}
+
+window.saveHeroTitle = function(){
+
+  const value = document.getElementById('heroTitleInput').value
+
+  document.getElementById('heroTitle').innerText = value
+
+  localStorage.setItem('heroTitle',value)
+
+}
+
+window.saveHeroText = function(){
+
+  const value = document.getElementById('heroTextInput').value
+
+  document.getElementById('heroText').innerText = value
+
+  localStorage.setItem('heroText',value)
+
+}
+
+window.savePhone = function(){
+
+  const value = document.getElementById('phoneInput').value
+
+  document.getElementById('phoneText').innerHTML = '<strong>Telefon:</strong> ' + value
+
+  localStorage.setItem('phone',value)
+
+}
+
+window.onload = function(){
+
+  const heroTitle = localStorage.getItem('heroTitle')
+  const heroText = localStorage.getItem('heroText')
+  const phone = localStorage.getItem('phone')
+
+  if(heroTitle){
+    document.getElementById('heroTitle').innerText = heroTitle
+  }
+
+  if(heroText){
+    document.getElementById('heroText').innerText = heroText
+  }
+
+  if(phone){
+    document.getElementById('phoneText').innerHTML = '<strong>Telefon:</strong> ' + phone
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+```
